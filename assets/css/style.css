@@ -1,0 +1,446 @@
+/* assets/css/style.css */
+
+/* Importar Fontes Google */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+:root {
+    /* Cores do Sistema (Filtro Especial de Tons Ativo: Sem R/V/I) */
+    --bg-main: #060608;
+    --bg-surface: #0e0e12;
+    --bg-surface-header: #13131a;
+    
+    /* Cores de Destaque Neon */
+    --neon-green: #10b981;    /* Comum / Sucesso */
+    --neon-gold: #f59e0b;     /* Raro / Lendário / Destaque */
+    --neon-red: #f43f5e;      /* Épico / Mítico / Erro */
+    --neon-cyan: #06b6d4;     /* Info / Sistemas HUD */
+    
+    /* Cores de Raridades de Figurinhas */
+    --rarity-comum: #10b981;
+    --rarity-rara: #06b6d4;
+    --rarity-super_rara: #3b82f6; /* Azul vibrante (Permitida) */
+    --rarity-epica: #f97316;     /* Laranja fogo */
+    --rarity-mitica: #ef4444;    /* Vermelho sangue */
+    --rarity-lendaria: #f59e0b;  /* Dourado cintilante */
+
+    /* Bordas e Sombras HUD */
+    --border-dim: rgba(255, 255, 255, 0.07);
+    --border-active: var(--neon-cyan);
+    --glow-cyan: 0 0 10px rgba(6, 182, 212, 0.3);
+    
+    /* Geometria Extremista (Bordas Afiadas HUD) */
+    --radius-sharp: 0px;
+    --radius-hud: 2px;
+}
+
+/* Reset Global */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: #e2e8f0;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.03) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.02) 0%, transparent 40%);
+}
+
+/* Tipografia */
+h1, h2, h3, .hud-title {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+h2 {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    line-height: 1.3;
+}
+
+.hud-data {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700; /* Pulado peso intermediário de 600 para manter contraste */
+    letter-spacing: 1px;
+}
+
+/* Efeito de Scanlines HUD */
+.scanlines::after {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 9999;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+/* ================= LOGIN & CADASTRO (Terminal de Decodificação) ================= */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.auth-terminal {
+    background-color: var(--bg-surface);
+    border: 2px solid var(--border-dim);
+    width: 100%;
+    max-width: 460px;
+    padding: 35px;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4), 0 15px 35px rgba(0, 0, 0, 0.5); /* Sombra de profundidade natural */
+}
+
+/* Cantoneiras HUD para o Terminal */
+.auth-terminal::before, .auth-terminal::after,
+.hud-panel::before, .hud-panel::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-style: solid;
+    border-color: var(--neon-cyan);
+    pointer-events: none;
+}
+.auth-terminal::before, .hud-panel::before {
+    top: -2px; left: -2px;
+    border-width: 2px 0 0 2px;
+}
+.auth-terminal::after, .hud-panel::after {
+    bottom: -2px; right: -2px;
+    border-width: 0 2px 2px 0;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo {
+    font-size: clamp(1.6rem, 3.5vw, 2rem);
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: var(--glow-cyan);
+    margin-bottom: 5px;
+}
+
+.auth-subtitle {
+    color: var(--neon-cyan);
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.auth-form-group {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.auth-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.auth-input-wrapper {
+    position: relative;
+}
+
+.auth-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-dim);
+    padding: 12px 15px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sharp);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    min-height: 44px; /* Fitts' Law: altura mínima de alvos de toque */
+}
+
+.auth-input:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.auth-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--neon-cyan);
+    color: #ffffff;
+    padding: 12px 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, letter-spacing 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 46px; /* Fitts' Law */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.25), transparent);
+    transition: left 0.4s ease;
+}
+
+.auth-btn:hover::before {
+    left: 100%;
+}
+
+.auth-btn:hover {
+    background: rgba(6, 182, 212, 0.1);
+    box-shadow: var(--glow-cyan);
+    letter-spacing: 3px;
+}
+
+.auth-toggle-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.auth-toggle-link span {
+    color: var(--neon-cyan);
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.auth-toggle-link span:hover {
+    color: #ffffff;
+}
+
+/* ================= MAIN DASHBOARD SHELL ================= */
+.app-container {
+    display: none; /* Exibido dinamicamente via JS após autenticação */
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+/* Header de Controle HUD */
+.hud-header {
+    background-color: var(--bg-surface-header);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.hud-brand {
+    display: flex;
+    flex-direction: column;
+}
+
+.hud-brand-title {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.hud-brand-status {
+    font-size: 0.65rem;
+    color: var(--neon-green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hud-user-bar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.hud-stat-box {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-dim);
+    padding: 6px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px; /* Fitts' Law */
+}
+
+.hud-stat-label {
+    font-size: 0.65rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.hud-stat-value {
+    color: var(--neon-gold);
+    font-weight: 700;
+}
+
+.hud-logout-btn {
+    background: transparent;
+    border: 1px solid var(--neon-red);
+    color: var(--neon-red);
+    padding: 10px 15px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    min-height: 44px; /* Fitts' Law */
+}
+
+.hud-logout-btn:hover {
+    background: var(--neon-red);
+    color: #ffffff;
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.3);
+}
+
+/* Abas de Navegação HUD (Asimetria e Design Moderno) */
+.hud-nav {
+    display: flex;
+    background: rgba(14, 14, 18, 0.6);
+    border-bottom: 1px solid var(--border-dim);
+    padding: 0 30px;
+}
+
+.hud-nav-item {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #64748b;
+    padding: 18px 25px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.25s ease, background-color 0.25s ease, border-bottom-color 0.25s ease;
+    letter-spacing: 1px;
+    min-height: 46px; /* Fitts' Law */
+}
+
+.hud-nav-item:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.hud-nav-item.active {
+    color: var(--neon-cyan);
+    border-bottom-color: var(--neon-cyan);
+    background: rgba(6, 182, 212, 0.05);
+    text-shadow: var(--glow-cyan);
+}
+
+/* Área de Conteúdo */
+.hud-content {
+    flex: 1;
+    padding: 40px 30px;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hud-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-dim);
+    padding: 30px;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.tab-section {
+    display: none; /* Controlado por JS */
+}
+
+.tab-section.active {
+    display: block;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= HUD NOTIFICATION ALERT ================= */
+.hud-alert {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: var(--bg-surface-header);
+    border: 1px solid var(--neon-cyan);
+    padding: 15px 25px;
+    z-index: 10000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), 0 10px 25px rgba(0,0,0,0.4); /* Profundidade natural multi-camada */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transform: translateY(150%);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    min-height: 50px;
+}
+
+.hud-alert.show {
+    transform: translateY(0);
+}
+
+.hud-alert.error {
+    border-color: var(--neon-red);
+}
+
+.hud-alert.success {
+    border-color: var(--neon-green);
+}
+
+.hud-alert-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--neon-cyan);
+}
+.hud-alert.error .hud-alert-indicator { background-color: var(--neon-red); }
+.hud-alert.success .hud-alert-indicator { background-color: var(--neon-green); }
+
+/* ================= SUPORTE A REDUCED MOTION (Acessibilidade) ================= */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+    }
+}
